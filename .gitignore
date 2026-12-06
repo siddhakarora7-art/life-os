@@ -1,0 +1,9 @@
+node_modules
+dist
+dev-dist
+*.local
+.DS_Store
+# local tooling (contains machine paths)
+.claude
+# PRIVATE personal starter profile — never commit
+src/db/seed.local.ts

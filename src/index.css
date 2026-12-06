@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* ─────────────── LIFE OS design tokens ─────────────── */
+:root {
+  --bg: #07080b;
+  --surface-1: #0d0f14;
+  --surface-2: #13161d;
+  --surface-3: #1a1e27;
+  --surface-4: #232835;
+  --line: rgba(255, 255, 255, 0.06);
+  --line-strong: rgba(255, 255, 255, 0.11);
+  --fg: #e8eaf0;
+  --fg-muted: #9298a8;
+  --fg-subtle: #5d6375;
+  --accent: #8b7cff;
+  --accent-2: #4f8cff;
+  --success: #3ccf91;
+  --warning: #f5b44a;
+  --danger: #ff5d6c;
+  --info: #4fb8ff;
+  --radius: 10px;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 0 0 1px var(--line-strong), 0 24px 64px -16px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f6f7f9;
+  --surface-1: #ffffff;
+  --surface-2: #f1f2f5;
+  --surface-3: #e8eaef;
+  --surface-4: #dde0e7;
+  --line: rgba(10, 14, 30, 0.07);
+  --line-strong: rgba(10, 14, 30, 0.13);
+  --fg: #12141a;
+  --fg-muted: #5a6072;
+  --fg-subtle: #8f95a5;
+  --shadow-card: 0 1px 2px rgba(10, 14, 30, 0.05);
+  --shadow-pop: 0 0 0 1px var(--line-strong), 0 24px 64px -16px rgba(10, 14, 30, 0.25);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-s1: var(--surface-1);
+  --color-s2: var(--surface-2);
+  --color-s3: var(--surface-3);
+  --color-s4: var(--surface-4);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --font-sans: "Inter", ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01", "ss03";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 35%, transparent);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-4) transparent;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent) 70%, transparent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+  }
+  .glass {
+    background: color-mix(in oklab, var(--surface-1) 72%, transparent);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid var(--line-strong);
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, var(--fg) 20%, color-mix(in oklab, var(--accent) 80%, var(--fg)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .accent-gradient {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg-subtle);
+    font-weight: 600;
+  }
+  .input {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 14px;
+    color: var(--fg);
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+  .input::placeholder {
+    color: var(--fg-subtle);
+  }
+  .input:hover {
+    border-color: var(--line-strong);
+  }
+  .input:focus {
+    outline: none;
+    border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 18%, transparent);
+  }
+  .prose-life {
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .prose-life h1 { font-size: 1.5em; font-weight: 650; margin: 1em 0 .4em; }
+  .prose-life h2 { font-size: 1.25em; font-weight: 650; margin: 1em 0 .4em; }
+  .prose-life h3 { font-size: 1.1em; font-weight: 600; margin: 1em 0 .4em; }
+  .prose-life p { margin: .6em 0; }
+  .prose-life ul { list-style: disc; padding-left: 1.4em; }
+  .prose-life ol { list-style: decimal; padding-left: 1.4em; }
+  .prose-life blockquote { border-left: 2px solid var(--accent); padding-left: 1em; color: var(--fg-muted); }
+  .prose-life code { font-family: var(--font-mono); font-size: .88em; background: var(--surface-3); padding: .1em .35em; border-radius: 4px; }
+  .prose-life pre { background: var(--surface-2); padding: 1em; border-radius: 8px; overflow-x: auto; }
+  .prose-life a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-life hr { border-color: var(--line-strong); margin: 1.5em 0; }
+}
+
+/* Background ambience: subtle vignette + grid */
+.ambient::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(900px 500px at 85% -10%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 60%),
+    radial-gradient(700px 400px at -10% 110%, color-mix(in oklab, var(--accent-2) 7%, transparent), transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+:root[data-reduce-motion="true"] *, :root[data-reduce-motion="true"] *::before {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* cmdk */
+[cmdk-group-heading] {
+  padding: 8px 12px 4px;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+  font-weight: 600;
+}
+[cmdk-group]:not([hidden]) + [cmdk-group] {
+  margin-top: 4px;
+}
